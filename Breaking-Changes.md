@@ -4,3 +4,10 @@ If you want use thrift, you must start the CHRLINE client with the `useThrift` p
 ```py
 CHRLINE(..., useThrift=True)
 ```
+This will make the API return an Object instead of a Dict \
+So you have to change the code to suit it!
+```py
+opType = op[3]  # useThrift=False
+
+opType = op.type  # useThrift=True
+```
