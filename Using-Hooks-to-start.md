@@ -23,26 +23,31 @@ More convenient to manage all commands and events
 >     prefixes=["/"],  # cmd prefixes
 > )
 > ```
+> use HooksTracer to create a new Hooks
 
-4. Instantiate the fetch Operation Event
+4. Instantiate the detect Operation Event
 > ```py
 > class OpHook(object):
->     @tracer.Operation(25)
+>     @tracer.Operation(26)
 >     def sendMessage(self, op, cl):
->         msg = op[20]
->         pass
+>         msg = op.message
+>         self.trace(msg, self.HooksType["Content"], cl)
 > ```
+> create a new event in Hook, when event detect, excute bind function
+> ex. Operation 26 is detect other message, excute sendMessage  
 
-5. Instantiate the fetch Content Event
+5. Instantiate the detect Content Event
 > ```py
 > class ContentHook(object):
 >     @tracer.Content(0)
 >     def TextMessage(self, msg, cl):
->         text = msg.get(10)
+>         text = msg.text
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
+> create a new Message content event in Hook, when event detect, excute bind function
+> ex. Content 0 is text message, excute TextMessage 
 
-6. Instantiate the fetch Command Event
+6. Instantiate the detect Command Event
 > ```py
 > class NormalCmd(object):
 >     @tracer.Command(ignoreCase=True)
@@ -54,3 +59,6 @@ More convenient to manage all commands and events
 > ```py
 > tracer.run()
 > ```
+
+# How to use
+Ex. send `hi` in line, bot will detect the message and reply you `Hi!`
