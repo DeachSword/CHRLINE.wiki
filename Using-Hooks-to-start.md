@@ -3,7 +3,7 @@ More convenient to manage all commands and events
 
 
 ## Make First
-###1. The first step, import the CHLINE client:
+### 1. The first step, import the CHLINE client:
 > ```py
 > from CHRLINE import *
 > from CHRLINE.hooks import HooksTracer
