@@ -67,5 +67,38 @@ ex. message is `hi`,bot can excute function hi to reply you `Hi!`
 > tracer.run()
 > ```
 
+## Code preview
+> ```py
+> from CHRLINE import *
+> from CHRLINE.hooks import HooksTracer
+>
+> cl = CHRLINE(useThrift=True)
+>
+> tracer = HooksTracer(
+>     cl,  # main account
+>     prefixes=["/"],  # cmd prefixes
+> )
+>
+> class OpHook(object):
+>     @tracer.Operation(26)
+>     def sendMessage(self, op, cl):
+>         msg = op.message
+>         self.trace(msg, self.HooksType["Content"], cl)
+>
+> class ContentHook(object):
+>     @tracer.Content(0)
+>     def TextMessage(self, msg, cl):
+>         text = msg.text
+>         self.trace(msg, self.HooksType['Command'], cl)
+>
+> class NormalCmd(object):
+>     @tracer.Command(ignoreCase=True)
+>     def hi(self, msg, cl):
+>         cl.replyMessage(msg, "Hi!")
+>
+> tracer.run()
+> ```
+
 # How to use
 Ex. send `hi` in line, bot will detect the message and reply you `Hi!`
+
