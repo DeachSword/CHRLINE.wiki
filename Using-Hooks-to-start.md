@@ -98,7 +98,3 @@ ex. message is `hi`,bot can excute function hi to reply you `Hi!`
 >
 > tracer.run()
 > ```
-
-# How to use
-Ex. send `hi` in line, bot will detect the message and reply you `Hi!`
-
