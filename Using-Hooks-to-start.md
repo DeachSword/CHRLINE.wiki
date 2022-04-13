@@ -9,6 +9,7 @@ More convenient to manage all commands and events
 > from CHRLINE.hooks import HooksTracer
 > ```
 
+
 ### 2. Instantiate the client
 > ```py
 > cl = CHRLINE(useThrift=True)
@@ -25,6 +26,7 @@ More convenient to manage all commands and events
 > ```
 use HooksTracer to create a new Hooks
 
+
 ### 4. Instantiate the detect Operation Event
 > ```py
 > class OpHook(object):
@@ -34,7 +36,8 @@ use HooksTracer to create a new Hooks
 >         self.trace(msg, self.HooksType["Content"], cl)
 > ```
 create a new event in Hook, when event detect, excute bind function
-ex. Operation 26 is detect other message, excute sendMessage  
+ex. Operation 26 is detect other message, excute sendMessage
+
 
 ### 5. Instantiate the detect Content Event
 > ```py
@@ -45,7 +48,8 @@ ex. Operation 26 is detect other message, excute sendMessage
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
 create a new Message content event in Hook, when event detect, excute bind function
-ex. Content 0 is text message, excute TextMessage 
+ex. Content 0 is text message, excute function TextMessage 
+
 
 ### 6. Instantiate the detect Command Event
 > ```py
@@ -55,7 +59,8 @@ ex. Content 0 is text message, excute TextMessage
 >         cl.replyMessage(msg, "Hi!")
 > ```
 create a new Command event in Hook, when event detect, excute bind function
-ex. message is `hi`, excute hi function bot will reply you `Hi!`
+ex. message is `hi`,bot can excute function hi to reply you `Hi!`
+
 
 ### 7. Instantiate the trace bot
 > ```py
