@@ -9,23 +9,23 @@ More convenient to manage all commands and events
 > from CHRLINE.hooks import HooksTracer
 > ```
 
-2. Instantiate the client
+### 2. Instantiate the client
 > ```py
 > cl = CHRLINE(useThrift=True)
 > ```
 > You will get a Url and Qrcode picture, login it on your LINE mobile
 
 
-3. Instantiate the hooks
+### 3. Instantiate the hooks
 > ```py
 > tracer = HooksTracer(
 >     cl,  # main account
 >     prefixes=["/"],  # cmd prefixes
 > )
 > ```
-> use HooksTracer to create a new Hooks
+use HooksTracer to create a new Hooks
 
-4. Instantiate the detect Operation Event
+### 4. Instantiate the detect Operation Event
 > ```py
 > class OpHook(object):
 >     @tracer.Operation(26)
@@ -33,10 +33,10 @@ More convenient to manage all commands and events
 >         msg = op.message
 >         self.trace(msg, self.HooksType["Content"], cl)
 > ```
-> create a new event in Hook, when event detect, excute bind function
-> ex. Operation 26 is detect other message, excute sendMessage  
+create a new event in Hook, when event detect, excute bind function
+ex. Operation 26 is detect other message, excute sendMessage  
 
-5. Instantiate the detect Content Event
+### 5. Instantiate the detect Content Event
 > ```py
 > class ContentHook(object):
 >     @tracer.Content(0)
@@ -44,10 +44,10 @@ More convenient to manage all commands and events
 >         text = msg.text
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
-> create a new Message content event in Hook, when event detect, excute bind function
-> ex. Content 0 is text message, excute TextMessage 
+create a new Message content event in Hook, when event detect, excute bind function
+ex. Content 0 is text message, excute TextMessage 
 
-6. Instantiate the detect Command Event
+### 6. Instantiate the detect Command Event
 > ```py
 > class NormalCmd(object):
 >     @tracer.Command(ignoreCase=True)
@@ -55,7 +55,7 @@ More convenient to manage all commands and events
 >         cl.replyMessage(msg, "Hi!")
 > ```
 
-7. Instantiate the trace bot
+### 7. Instantiate the trace bot
 > ```py
 > tracer.run()
 > ```
