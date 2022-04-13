@@ -34,15 +34,3 @@ And you can check all required modules in **setup.py** (may be missing :p)
 > cl = CHRLINE(useThrift=True)
 > ```
 > You will get a Url and Qrcode picture, login it on your LINE mobile
-
-3. Instantiate the hooks
-
-> ```py
-> tracer = HooksTracer(
->     cl,  # main account
->     prefixes=["/"],  # cmd prefixes
-> )
-> ```
-
-4. Write Hooks
-will update...
