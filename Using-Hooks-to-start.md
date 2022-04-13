@@ -54,6 +54,8 @@ ex. Content 0 is text message, excute TextMessage
 >     def hi(self, msg, cl):
 >         cl.replyMessage(msg, "Hi!")
 > ```
+create a new Command event in Hook, when event detect, excute bind function
+ex. message is `hi`, excute hi function bot will reply you `Hi!`
 
 ### 7. Instantiate the trace bot
 > ```py
