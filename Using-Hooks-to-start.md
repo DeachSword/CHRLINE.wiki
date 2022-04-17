@@ -24,7 +24,7 @@ More convenient to manage all commands and events
 >     prefixes=["/"],  # cmd prefixes
 > )
 > ```
-use HooksTracer to create a new Hooks
+> use HooksTracer to create a new Hooks
 
 
 ### 4. Instantiate the detect Operation Event
@@ -35,8 +35,8 @@ use HooksTracer to create a new Hooks
 >         msg = op.message
 >         self.trace(msg, self.HooksType["Content"], cl)
 > ```
-create a new event in Hook, when event detect, excute bind function
-ex. Operation 26 is detect other message, excute sendMessage
+> create a new event in Hook, when event detect, excute bind function
+> ex. Operation 26 is detect other message, excute sendMessage
 
 
 ### 5. Instantiate the detect Content Event
@@ -47,8 +47,8 @@ ex. Operation 26 is detect other message, excute sendMessage
 >         text = msg.text
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
-create a new Message content event in Hook, when event detect, excute bind function
-ex. Content 0 is text message, excute function TextMessage 
+> create a new Message content event in Hook, when event detect, excute bind function
+> ex. Content 0 is text message, excute function TextMessage 
 
 
 ### 6. Instantiate the detect Command Event
