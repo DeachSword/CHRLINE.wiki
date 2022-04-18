@@ -14,7 +14,7 @@ More convenient to manage all commands and events
 > ```py
 > cl = CHRLINE(useThrift=True)
 > ```
-> You will get a Url and Qrcode picture, login it on your LINE mobile
+> **You will get a Url and Qrcode picture, login it on your LINE mobile**
 
 
 ### 3. Instantiate the hooks
@@ -24,19 +24,20 @@ More convenient to manage all commands and events
 >     prefixes=["/"],  # cmd prefixes
 > )
 > ```
-> use HooksTracer to create a new Hooks
+> **use HooksTracer to create a new Hooks**
 
 
 ### 4. Instantiate the detect Operation Event
 > ```py
 > class OpHook(object):
 >     @tracer.Operation(26)
->     def sendMessage(self, op, cl):
+>     def receiveMessage(self, op, cl):
 >         msg = op.message
 >         self.trace(msg, self.HooksType["Content"], cl)
 > ```
-> create a new event in Hook, when event detect, excute bind function
-> ex. Operation 26 is detect other message, excute sendMessage
+> **create a new event in Hook, when event detect, excute bind function**
+> 
+> ex. Operation `26` is detect receive messages, excute receiveMessage
 
 
 ### 5. Instantiate the detect Content Event
@@ -47,8 +48,9 @@ More convenient to manage all commands and events
 >         text = msg.text
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
-> create a new Message content event in Hook, when event detect, excute bind function
-> ex. Content 0 is text message, excute function TextMessage 
+> **create a new Message content event in Hook, when event detect, excute bind function**
+>
+> ex. Content `0` is **text message**, excute function _TextMessage_
 
 
 ### 6. Instantiate the detect Command Event
@@ -58,8 +60,9 @@ More convenient to manage all commands and events
 >     def hi(self, msg, cl):
 >         cl.replyMessage(msg, "Hi!")
 > ```
-create a new Command event in Hook, when event detect, excute bind function
-ex. message is `hi`,bot can excute function hi to reply you `Hi!`
+> **create a new Command event in Hook, when event detect, excute bind function**
+> 
+> ex. message is `/hi`,bot can excute function hi to reply you `Hi!`
 
 
 ### 7. Instantiate the trace bot
@@ -81,7 +84,7 @@ ex. message is `hi`,bot can excute function hi to reply you `Hi!`
 >
 > class OpHook(object):
 >     @tracer.Operation(26)
->     def sendMessage(self, op, cl):
+>     def receiveMessage(self, op, cl):
 >         msg = op.message
 >         self.trace(msg, self.HooksType["Content"], cl)
 >
