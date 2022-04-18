@@ -23,14 +23,4 @@ And you can check all required modules in **setup.py** (may be missing :p)
 
 
 # Make First
-1. The first step, import the CHLINE client:
-> ```py
-> from CHRLINE import *
-> from CHRLINE.hooks import HooksTracer
-> ```
-
-2. Instantiate the client
-> ```py
-> cl = CHRLINE(useThrift=True)
-> ```
-> You will get a Url and Qrcode picture, login it on your LINE mobile
+We strongly recommend that you use [HooksTracer](https://github.com/DeachSword/CHRLINE/wiki/Using-Hooks-to-start) to manage your functions
