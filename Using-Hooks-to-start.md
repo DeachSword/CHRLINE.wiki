@@ -1,33 +1,37 @@
 # About Hooks
+
 More convenient to manage all commands and events
 
-
 ## Make First
-### 1. The first step, import the CHLINE client:
+
+### 1. The first step, import the CHLINE client
+>
 > ```py
 > from CHRLINE import *
 > from CHRLINE.hooks import HooksTracer
 > ```
 
-
 ### 2. Instantiate the client
+>
 > ```py
 > cl = CHRLINE(useThrift=True)
 > ```
+>
 > **You will get a Url and Qrcode picture, login it on your LINE mobile**
 
-
 ### 3. Instantiate the hooks
+>
 > ```py
 > tracer = HooksTracer(
 >     cl,  # main account
 >     prefixes=["/"],  # cmd prefixes
 > )
 > ```
+>
 > **use HooksTracer to create a new Hooks**
 
-
 ### 4. Instantiate the detect Operation Event
+>
 > ```py
 > class OpHook(object):
 >     @tracer.Operation(26)
@@ -35,12 +39,13 @@ More convenient to manage all commands and events
 >         msg = op.message
 >         self.trace(msg, self.HooksType["Content"], cl)
 > ```
+>
 > **create a new event in Hook, when event detect, excute bind function**
-> 
+>
 > ex. Operation `26` is detect receive messages, excute receiveMessage
 
-
 ### 5. Instantiate to detect Content Event
+>
 > ```py
 > class ContentHook(object):
 >     @tracer.Content(0)
@@ -48,29 +53,32 @@ More convenient to manage all commands and events
 >         text = msg.text
 >         self.trace(msg, self.HooksType['Command'], cl)
 > ```
+>
 > **create a new Message content event in Hook, when event detect, excute bind function**
 >
 > ex. Content `0` is **text message**, excute function _TextMessage_
 
-
 ### 6. Instantiate the detect Command Event
+>
 > ```py
 > class NormalCmd(object):
 >     @tracer.Command(ignoreCase=True)
 >     def hi(self, msg, cl):
 >         cl.replyMessage(msg, "Hi!")
 > ```
+>
 > **create a new Command event in Hook, when event detect, excute bind function**
-> 
+>
 > ex. message is `/hi`,bot can excute function hi to reply you `Hi!`
 
-
 ### 7. Instantiate the trace bot
+>
 > ```py
 > tracer.run()
 > ```
 
 ## Code preview
+>
 > ```py
 > from CHRLINE import *
 > from CHRLINE.hooks import HooksTracer
