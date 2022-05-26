@@ -1,18 +1,21 @@
 # Client
 
-```py 
+```py
 class CHRLINE
 ```
+
 File:  `client.py`
 
 > Usage:
+>
 > ```py
 > from CHRLINE import CHRLINE
 >
 > client = CHRLINE()
 > ```
-> 
+>
 > **Parameters:**
+>
 > * **authTokenOrEmail** (optional)
 > * **password** (optional)
 > * **device** (default): _Default: `CHROMEOS`_
