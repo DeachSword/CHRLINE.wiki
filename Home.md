@@ -1,3 +1,1 @@
-# Home
-
-Welcome to the CHRLINE wiki!
+# Welcome to the CHRLINE wiki!
