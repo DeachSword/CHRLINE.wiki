@@ -40,7 +40,7 @@ More convenient to manage all commands and events
 > ex. Operation `26` is detect receive messages, excute receiveMessage
 
 
-### 5. Instantiate the detect Content Event
+### 5. Instantiate to detect Content Event
 > ```py
 > class ContentHook(object):
 >     @tracer.Content(0)
